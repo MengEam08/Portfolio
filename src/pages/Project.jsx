@@ -13,6 +13,7 @@ import {
   Bot,
   GraduationCap,
   Truck,
+  BookOpen,
   ExternalLink,
   Play,
   X,
@@ -60,8 +61,32 @@ const Project = () => {
 
   const projectsData = [
     {
+      title: "SME — A Countryside Journal",
+      category: "Projects",
+      theme: "Web & CMS",
+      status: "Live",
+      liveUrl: "https://blog-sme-meng.vercel.app/",
+      testTip: "Browse public routes (/, /journal, /destinations, /field-film) or check /login. First API call may wake the sleeping Render service.",
+      description: [
+        "Personal countryside journal and publishing studio built with React, Vite, and Tailwind CSS, hosted on Vercel.",
+        "First experiment using Telegram as a cloud database and media CDN via a custom Node.js backend on Render with encrypted Telegram state backup.",
+        "Includes public story reading routes, draft/published access control, revision conflict checks, and authenticated studio dashboards."
+      ],
+      technologies: [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "JavaScript",
+        "Node.js",
+        "Telegram Cloud Storage",
+        "Render & Vercel"
+      ],
+      icon: BookOpen
+    },
+    {
       title: "AMF Express — UI Prototype",
-      category: "Design",
+      category: "Projects",
+      theme: "Design",
       status: "Live Demo",
       liveUrl: "https://app-ui-amf.vercel.app/",
       defaultViewport: "mobile",
@@ -84,28 +109,32 @@ const Project = () => {
     },
     {
       title: "Angkor Student Management",
-      category: "Development",
+      category: "Projects",
+      theme: "Development",
       status: "Live",
       liveUrl: "https://angkor-student-management.vercel.app/login",
       testTip: "Authentication login portal demo. Enter sample credentials or open directly in new tab.",
       description: [
-        "Full-stack student management web application deployed on Vercel with an authentication login portal.",
-        "Streamlines student records, class administration, and daily academic tracking in a responsive web interface.",
-        "Built across frontend and backend layers using React / Next.js, JavaScript, Tailwind CSS, Node.js / Express, Python, and PostgreSQL / SQLite."
+        "Full-stack student management system available both as a live web app on Vercel and as a standalone Windows desktop application (.exe) packaged with Electron.",
+        "Stores all student records, attendance, class administration, and academic data directly on the local computer for fast, offline-capable desktop usage.",
+        "Built across desktop and web layers using Electron, React / Next.js, JavaScript, Tailwind CSS, Node.js / Express, Python, and local SQLite / PostgreSQL storage."
       ],
       technologies: [
+        "Electron",
+        "Windows (.exe)",
         "JavaScript",
         "React / Next.js",
         "Tailwind CSS",
         "Node.js / Express",
         "Python",
-        "PostgreSQL / SQLite"
+        "SQLite / PostgreSQL"
       ],
       icon: GraduationCap
     },
     {
       title: "UI/UX Design & Prototyping",
-      category: "Design",
+      category: "Experience",
+      theme: "Design",
       description: [
         "Designed and refined website interfaces using Figma, including UI improvements after external development teams completed approximately 70% of the implementation.",
         "Designed UI/UX for internal Operations Management Systems using Figma, HTML, and Tailwind CSS.",
@@ -120,7 +149,8 @@ const Project = () => {
     },
     {
       title: "Website & Content Management",
-      category: "Web & CMS",
+      category: "Experience",
+      theme: "Web & CMS",
       description: [
         "Managed and maintained WordPress websites, including website content, posts, titles, descriptions, images, and general content updates.",
         "Reviewed website content and layout to ensure consistency, accuracy, and usability.",
@@ -131,7 +161,8 @@ const Project = () => {
     },
     {
       title: "Software Development",
-      category: "Development",
+      category: "Experience",
+      theme: "Development",
       description: [
         "Developed internal mini systems and prototypes using React, TypeScript/TSX, JavaScript/JSX, Python, SQLite, and Tailwind CSS.",
         "Created a TikTok analytics mini system to collect and display video metrics such as views, comments, main comments, and shares.",
@@ -144,7 +175,8 @@ const Project = () => {
     },
     {
       title: "Quality Assurance & System Testing",
-      category: "QA & Testing",
+      category: "Experience",
+      theme: "QA & Testing",
       description: [
         "Performed QA testing for Operations Management Systems, covering system features, workflows, UI behavior, and functional requirements.",
         "Performed comprehensive QA testing for HRM systems, including employee management, attendance, leave, overtime, payroll, reports, user management, permissions, and related features.",
@@ -157,7 +189,8 @@ const Project = () => {
     },
     {
       title: "System Analysis & Workflow Design",
-      category: "Architecture",
+      category: "Experience",
+      theme: "Architecture",
       description: [
         "Analyzed business requirements and converted operational processes into system workflows and user flows.",
         "Created process diagrams and workflows using FigJam/Figma to communicate system requirements with development and operations teams.",
@@ -169,7 +202,8 @@ const Project = () => {
     },
     {
       title: "AI & Generative AI",
-      category: "AI & Automation",
+      category: "Experience",
+      theme: "AI & Automation",
       description: [
         "Applied Generative AI tools to support software development, research, documentation, troubleshooting, and productivity.",
         "Used AI-assisted development workflows for generating, reviewing, refactoring, and debugging code.",
@@ -184,7 +218,8 @@ const Project = () => {
     },
     {
       title: "Cloud, Hosting & Infrastructure",
-      category: "Architecture",
+      category: "Experience",
+      theme: "Architecture",
       description: [
         "Researched cloud hosting and server infrastructure for web applications and business systems.",
         "Compared VPS, managed databases, cloud storage, application servers, worker servers, Redis, backups, SSL, DNS, and related infrastructure services.",
@@ -197,7 +232,8 @@ const Project = () => {
     },
     {
       title: "IT Support & Networking",
-      category: "IT Support",
+      category: "Experience",
+      theme: "IT Support",
       description: [
         "Provided basic IT support related to networking, applications, operating systems, and hardware.",
         "Assisted with network configuration and troubleshooting.",
@@ -278,7 +314,7 @@ const Project = () => {
     }
   };
 
-  const categories = ["All", "Design", "Web & CMS", "Development", "QA & Testing", "Architecture", "AI & Automation", "IT Support"];
+  const categories = ["All", "Projects", "Experience"];
 
   const filteredProjects = filter === "All"
     ? projectsData
@@ -323,7 +359,7 @@ const Project = () => {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-slide-up delay-200">
           {filteredProjects.map((project, idx) => {
             const IconComponent = project.icon;
-            const theme = categoryThemes[project.category] || categoryThemes["AI & Automation"];
+            const theme = categoryThemes[project.theme || project.category] || categoryThemes["AI & Automation"];
             const cardNumber = String(idx + 1).padStart(2, "0");
             const descriptions = Array.isArray(project.description)
               ? project.description
