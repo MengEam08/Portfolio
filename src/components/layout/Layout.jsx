@@ -57,7 +57,7 @@ const Layout = ({ children }) => {
         {/* Footer */}
         <footer className="w-full py-6 text-center text-slate-500 dark:text-slate-500 text-xs border-t border-slate-200/40 dark:border-white/5 bg-white/50 dark:bg-[#030712]/30 backdrop-blur-sm mt-16">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>© {new Date().getFullYear()} Meng. Full-Stack Developer & IT Support Specialist.</p>
+            <p>© {new Date().getFullYear()} MengEam Seng. Freelance Web Developer &amp; QA Tester.</p>
             <p className="text-slate-400 dark:text-slate-600">Built with React, Tailwind CSS, and 3D Transitions.</p>
           </div>
         </footer>

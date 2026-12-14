@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import Layout from "../components/layout/Layout";
 import emailjs from "@emailjs/browser";
 import BorderGlow from "../components/common/BorderGlow";
+import { usePageMeta } from "../hooks/usePageMeta";
 import {
   User,
   Mail,
@@ -38,10 +39,11 @@ const Contact = () => {
   const [errorMsg, setErrorMsg] = useState("");
   const [sentEmail, setSentEmail] = useState("");
 
-  // Dynamically set title
-  useEffect(() => {
-    document.title = "Contact | Meng - Get In Touch";
-  }, []);
+  usePageMeta({
+    title: "Hire Me & Contact | MengEam Seng — Freelance Web Developer",
+    description:
+      "Contact or hire MengEam Seng, a freelance web developer and QA tester in Cambodia, via Telegram, Gmail, or the direct inquiry form."
+  });
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));

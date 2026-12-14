@@ -1,10 +1,10 @@
-import { useEffect } from "react";
 import Layout from "../components/layout/Layout";
 import myfav from "../assets/myFav.png";
 import { Activity, Layers, Code2, Cpu, ShieldCheck } from "lucide-react";
 import Dock from "../components/common/Dock";
 import BorderGlow from "../components/common/BorderGlow";
 import ScrollReveal from "../components/common/ScrollReveal";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const socialLinks = [
  
@@ -118,10 +118,13 @@ const whatIDoItems = [
 ];
 
 const Home = () => {
-  // Dynamically set document title
-  useEffect(() => {
-    document.title = "MengEam Seng | Web Developer & QA Tester";
-  }, []);
+  usePageMeta({
+    title: "MengEam Seng | Freelance Web Developer & QA Tester in Cambodia",
+    description:
+      "Hire MengEam Seng, a freelance web developer and QA tester based in Cambodia. Building modern websites, React & React Native apps, UI/UX prototypes, and AI-assisted digital tools.",
+    keywords:
+      "Freelance Web Developer, Freelancer Cambodia, Web Developer Cambodia, MengEam Seng, React Developer, QA Tester, UI/UX Design"
+  });
 
   return (
     <Layout>
@@ -132,7 +135,7 @@ const Home = () => {
             {/* Eyebrow & Role */}
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-violet-600 dark:text-violet-400">
-                HELLO, I&apos;M MENGEAM SENG
+                HELLO, I&apos;MENGEAM Seng or Meng
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold">
                 <Activity size={12} className="animate-pulse" />

@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Layout from "../components/layout/Layout";
 import BorderGlow from "../components/common/BorderGlow";
+import { usePageMeta } from "../hooks/usePageMeta";
 import {
   Code2,
   Sliders,
@@ -11,10 +12,11 @@ import {
 } from "lucide-react";
 
 const Skill = () => {
-  // Dynamically set title
-  useEffect(() => {
-    document.title = "Skills | Meng - Tech Stack";
-  }, []);
+  usePageMeta({
+    title: "Technical Skills | MengEam Seng — Freelance Web Developer & QA Tester",
+    description:
+      "Technical capabilities of MengEam Seng: React, React Native, JavaScript, TypeScript, Tailwind CSS, Figma UI/UX, QA testing, AI-assisted development, and backend basics."
+  });
 
   const skillGroups = [
     {

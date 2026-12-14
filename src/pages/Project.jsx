@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Layout from "../components/layout/Layout";
 import BorderGlow from "../components/common/BorderGlow";
+import { usePageMeta } from "../hooks/usePageMeta";
 import {
   Folder,
   Globe,
@@ -29,10 +30,11 @@ const Project = () => {
   const [viewportMode, setViewportMode] = useState("desktop");
   const [iframeLoaded, setIframeLoaded] = useState(false);
 
-  // Dynamically set title
-  useEffect(() => {
-    document.title = "Experience & Projects | Meng - Portfolio";
-  }, []);
+  usePageMeta({
+    title: "Projects & Experience | MengEam Seng — Freelance Web Developer",
+    description:
+      "Explore freelance web development projects, mobile UI prototypes, and QA testing experience by MengEam Seng, including React, Vite, Electron, and React Native apps."
+  });
 
   // Close preview modal on Escape and lock background scroll while open
   useEffect(() => {
