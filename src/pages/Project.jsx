@@ -14,6 +14,7 @@ import {
   GraduationCap,
   Truck,
   BookOpen,
+  Flower2,
   ExternalLink,
   Play,
   X,
@@ -60,6 +61,29 @@ const Project = () => {
   };
 
   const projectsData = [
+    {
+      title: "Khmer Wedding Invitation",
+      category: "Projects",
+      theme: "Architecture",
+      status: "Live",
+      liveUrl: "https://thakvika-gichteang.meng-sme.site/",
+      testTip: "Tap to open cover, music & intro video, explore ceremony tabs & gallery, or visit /?manage=guests to generate personal guest links.",
+      description: [
+        "Bilingual Khmer/English wedding invitation built with React and Vite, featuring original gold kbach SVG ornamentation, rumduol (ផ្ការំដួល) corners, falling petals, and bundled Khmer typography.",
+        "Delivers a cover → framed intro video → invitation flow with persistent background music, countdown, ceremony schedule, photo gallery, Google Maps embed, and Google/Apple/Outlook (.ics) calendar handoff.",
+        "Supports personalized guest invite links (?manage=guests), gift QR details, and Google Apps Script + Google Sheets RSVP integration with automated browser & responsive tests."
+      ],
+      technologies: [
+        "React",
+        "Vite",
+        "JavaScript",
+        "CSS & SVG",
+        "AOS",
+        "Google Apps Script",
+        "iCalendar (.ics)"
+      ],
+      icon: Flower2
+    },
     {
       title: "SME — A Countryside Journal",
       category: "Projects",

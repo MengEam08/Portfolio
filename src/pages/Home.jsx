@@ -120,7 +120,7 @@ const whatIDoItems = [
 const Home = () => {
   // Dynamically set document title
   useEffect(() => {
-    document.title = "Meng | Full-Stack Dev & IT Systems Engineer";
+    document.title = "MengEam Seng | Web Developer & QA Tester";
   }, []);
 
   return (
@@ -128,25 +128,45 @@ const Home = () => {
       <div className="flex flex-col gap-16 md:gap-24 relative mt-4">
         {/* HERO SECTION */}
         <section className="flex flex-col lg:flex-row items-center gap-12 pt-4 md:pt-10">
-          <div className="flex-1 flex flex-col gap-6 text-left animate-slide-up">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold w-fit">
-              <Activity size={12} className="animate-pulse" />
-              <span>Full-Stack Developer & Generative AI Builder</span>
+          <div className="flex-1 flex flex-col gap-5 text-left animate-slide-up">
+            {/* Eyebrow & Role */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-violet-600 dark:text-violet-400">
+                HELLO, I&apos;M MENGEAM SENG
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold">
+                <Activity size={12} className="animate-pulse" />
+                <span>Web Developer &amp; QA Tester</span>
+              </span>
             </div>
 
-            {/* <h1 className="text-2xl sm:text-4xl lg:text-6xl font-bold tracking-tight leading-tight text-slate-900 dark:text-slate-400">
-              <span className="bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 dark:from-violet-400 dark:via-indigo-400 dark:to-cyan-400 bg-clip-text text-transparent">
-                Meng
+            {/* Main Headline */}
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.12] text-slate-900 dark:text-white">
+              Building Digital Solutions.{" "}
+              <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 dark:from-violet-400 dark:via-indigo-400 dark:to-cyan-400 bg-clip-text text-transparent">
+                Ensuring Quality.
               </span>
-            </h1> */}
+            </h1>
 
+            {/* Bio */}
             <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed">
-             Hey! I'm MengEam a Full-Stack Software Developer from Kandal,
-              Cambodia, passionate about building business solutions and
-              emerging technologies. Generative AI Builder focused on AI-powered
-              applications, automation, and turning ideas into practical
-              software.
+              I&apos;m a web developer based in Cambodia, passionate about
+              building websites, developing practical digital tools, and
+              ensuring software quality. I leverage AI-assisted development to
+              create efficient, reliable, and user-friendly solutions.
             </p>
+
+            {/* Availability Status Pills */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                Open to work
+              </span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+                <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                Available for projects
+              </span>
+            </div>
 
             {/* SOCIAL LINKS DOCK */}
             <div className="mt-2 overflow-visible">

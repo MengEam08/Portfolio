@@ -3,8 +3,6 @@ import Layout from "../components/layout/Layout";
 import BorderGlow from "../components/common/BorderGlow";
 import {
   Code2,
-  Terminal,
-  Database,
   Sliders,
   Settings,
   Cpu,
@@ -41,39 +39,6 @@ const Skill = () => {
       ]
     },
     {
-      title: "Backend / Scripting",
-      icon: Terminal,
-      color: "text-indigo-400 border-indigo-500/20 bg-indigo-500/5",
-      accent: "bg-indigo-500 shadow-[0_0_10px_#6366F1]",
-      items: [
-        { name: "Python", level: 90, desc: "Backend logic, automation, and data processing." },
-        { name: "Node.js", level: 85, desc: "REST APIs and server-side processing." }
-      ]
-    },
-    {
-      title: "Database & CMS",
-      icon: Database,
-      color: "text-sky-400 border-sky-500/20 bg-sky-500/5",
-      accent: "bg-sky-500 shadow-[0_0_10px_#0EA5E9]",
-      items: [
-        { name: "PostgreSQL", level: 90, desc: "Relational database modeling and queries." },
-        { name: "SQLite", level: 90, desc: "Lightweight local storage integration." },
-        { name: "WordPress", level: 85, desc: "Website content management and updates." }
-      ]
-    },
-    {
-      title: "Infrastructure & Cloud",
-      icon: Settings,
-      color: "text-cyan-400 border-cyan-500/20 bg-cyan-500/5",
-      accent: "bg-cyan-500 shadow-[0_0_10px_#06B6D4]",
-      items: [
-        { name: "Cloud Hosting & VPS", level: 85, desc: "Server deployment and configuration." },
-        { name: "DNS & SSL", level: 85, desc: "Domain management and security." },
-        { name: "Storage & Backups", level: 85, desc: "Data retention and cloud storage." },
-        { name: "Redis", level: 80, desc: "Caching and background task queues." }
-      ]
-    },
-    {
       title: "QA & Testing",
       icon: Network,
       color: "text-amber-400 border-amber-500/20 bg-amber-500/5",
@@ -96,14 +61,19 @@ const Skill = () => {
       ]
     },
     {
-      title: "Tools & Environments",
-      icon: Sliders,
-      color: "text-rose-400 border-rose-500/20 bg-rose-500/5",
-      accent: "bg-rose-500 shadow-[0_0_10px_#F43F5E]",
+      title: "Other Technical Skills",
+      icon: Settings,
+      fullWidth: true,
+      color: "text-sky-400 border-sky-500/20 bg-sky-500/5",
+      accent: "bg-sky-500 shadow-[0_0_10px_#0EA5E9]",
       items: [
+        { name: "PostgreSQL (Basic)", level: 55, desc: "Basic relational database modeling and queries." },
+        { name: "SQLite (Basic)", level: 60, desc: "Basic lightweight local storage integration." },
+        { name: "Cloud Hosting (Basic)", level: 55, desc: "Basic server deployment and configuration." },
         { name: "Git & GitHub", level: 90, desc: "Version control and repository management." },
-        { name: "VS Code", level: 95, desc: "Primary development environment." },
-        { name: "Excel", level: 90, desc: "Data reporting and analysis." }
+        { name: "Python (Basic)", level: 55, desc: "Basic scripting, automation, and data processing." },
+        { name: "Node.js (Basic)", level: 55, desc: "Basic REST APIs and server-side processing." },
+        { name: "PHP (Basic)", level: 50, desc: "Basic server-side web scripting and form handling." }
       ]
     }
   ];
@@ -137,7 +107,7 @@ const Skill = () => {
                 glowIntensity={1}
                 colors={["#c084fc", "#f472b6", "#38bdf8"]}
                 glowColor="270 80 80"
-                className="h-full"
+                className={`h-full ${group.fullWidth ? "md:col-span-2" : ""}`}
               >
                 <div
                   className="glass-panel rounded-2xl p-6 flex flex-col gap-6 h-full hover:border-slate-300 dark:hover:border-white/20 transition-colors duration-300"
@@ -149,7 +119,7 @@ const Skill = () => {
                     <h3 className="text-lg font-bold text-black dark:text-slate-100">{group.title}</h3>
                   </div>
 
-                  <div className="grid sm:grid-cols-1 gap-6">
+                  <div className={`grid gap-6 ${group.fullWidth ? "sm:grid-cols-2" : "sm:grid-cols-1"}`}>
                     {group.items.map((skill, sIdx) => (
                       <div key={sIdx} className="flex flex-col gap-1.5 group/skill">
                         <div className="flex justify-between items-center">
